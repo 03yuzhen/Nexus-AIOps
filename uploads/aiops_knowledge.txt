@@ -1,0 +1,22 @@
+# 运维知识库
+
+## 故障排查指南
+
+### CPU使用率过高
+如果 payment-service 的 CPU 使用率超过 90%，通常是因为 JVM GC 频繁。
+建议：检查 JVM 堆内存配置，或者扩容 Pod 数量。
+
+### Java 堆内存溢出 (OOM)
+错误信息：java.lang.OutOfMemoryError: Java heap space
+原因：堆内存不足。
+解决方案：
+1. 导出 Heap Dump 进行分析。
+2. 调大 -Xmx 参数。
+3. 检查是否有内存泄漏的代码。
+
+### 数据库连接池耗尽
+错误信息：java.sql.SQLException: Connection pool exhausted
+原因：慢 SQL 占用了所有连接，或者连接未释放。
+解决方案：
+1. 检查慢查询日志。
+2. 增大连接池 max-active 配置。
